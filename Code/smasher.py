@@ -5,6 +5,20 @@ class Smasher(pygame.sprite.Sprite):
     Ceiling-mounted crusher that drops on the player when they pass beneath it.
     Five states: idle -> falling -> impact -> returning -> recharge -> idle
     It acts as a rideable platform on the way back up — but get caught under it and you're done.
+
+    States and transitions:
+        idle      -> falling   : the player is in our column, below us (within TRIGGER_MARGIN),
+                                 and has line of sight, meaning no collision tile sits between
+                                 our bottom and the player's top
+        falling   -> impact    : our bottom reaches the floor (floor_y, or the top of a box
+                                 sitting in our column if that's higher). Moves FALL_SPEED per tick
+        impact    -> returning : after sitting at the bottom for IMPACT_HOLD ticks
+        returning -> recharge  : our top gets back up to top_y. Moves RETURN_SPEED per tick
+        recharge  -> idle      : after waiting RECHARGE_HOLD ticks at the top
+
+    Deadly states:
+        falling / impact : crushes a player caught underneath (_crush_from_below)
+        returning        : crushes a player riding on top into the ceiling (_crush_from_above)
     """
 
     BODY_W = 64
