@@ -28,3 +28,23 @@ def test_triggers_when_player_walks_beneath():
     smasher.update(player_hitbox)
 
     assert smasher._state == 'falling'
+
+
+def test_full_cycle_returns_to_idle():
+    smasher = make_smasher()
+    under = pygame.Rect(124, 200, 16, 24)
+    away = pygame.Rect(400, 200, 16, 24)
+
+    smasher.update(under)  # trigger the drop
+
+    # Player leaves, then step until the smasher has gone all the way around
+    states = ['idle', smasher._state]
+    for _ in range(1000):
+        smasher.update(away)
+        if smasher._state != states[-1]:
+            states.append(smasher._state)
+        if smasher._state == 'idle':
+            break
+
+    assert states == ['idle', 'falling', 'impact', 'returning', 'recharge', 'idle']
+    assert smasher.rect.top == SMASHER_Y  # back at its resting spot
