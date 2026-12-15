@@ -33,7 +33,7 @@ class Smasher(pygame.sprite.Sprite):
     TRIGGER_MARGIN = 4   # how many pixels below the smasher the player needs to be to trigger it
     CRUSH_SKIN = 4       # overlap tolerance for the crush check — so it doesn't fire on a pixel
 
-    def __init__(self, x, y, floor_y):
+    def __init__(self, x: int, y: int, floor_y: int) -> None:
         super().__init__()
 
         body_sheet = pygame.image.load('Images/Smasher/smasher-sheet0.png').convert_alpha()
@@ -58,17 +58,17 @@ class Smasher(pygame.sprite.Sprite):
 
         self.just_impacted = False  # True for one frame right when it hits the floor
 
-    def _set_state(self, new_state):
+    def _set_state(self, new_state: str) -> None:
         """Switch to a new state and reset the timer"""
         self._state = new_state
         self._timer = 0
 
-    def _within_column(self, player_hitbox):
+    def _within_column(self, player_hitbox: pygame.Rect) -> bool:
         """True if the player is horizontally under this smasher"""
         return (player_hitbox.right > self.rect.left and
                 player_hitbox.left < self.rect.right)
 
-    def _player_below(self, player_hitbox, wall_tiles=None):
+    def _player_below(self, player_hitbox: pygame.Rect, wall_tiles: list[pygame.Rect] | None = None) -> bool:
         """True if the player is in the column below the smasher with no tiles in the way."""
         below = player_hitbox.top >= self.rect.bottom - self.TRIGGER_MARGIN
         if not (self._within_column(player_hitbox) and below):
@@ -87,12 +87,12 @@ class Smasher(pygame.sprite.Sprite):
 
         return True
 
-    def _vertical_overlap(self, player_hitbox):
+    def _vertical_overlap(self, player_hitbox: pygame.Rect) -> int:
         """How many pixels the smasher and player overlap vertically"""
         return (min(player_hitbox.bottom, self.rect.bottom) -
                 max(player_hitbox.top, self.rect.top))
 
-    def _effective_floor(self, boxes):
+    def _effective_floor(self, boxes: pygame.sprite.Group | None) -> int:
         """Find the floor Y, adjusted down if a box is sitting in our column above it."""
         floor = self.floor_y
         if boxes is not None:
@@ -105,7 +105,8 @@ class Smasher(pygame.sprite.Sprite):
                     floor = box.rect.top  # box is lower than our floor, land on the box instead
         return floor
 
-    def update(self, player_hitbox, player=None, wall_tiles=None, boxes=None):
+    def update(self, player_hitbox: pygame.Rect, player: pygame.sprite.Sprite | None = None,
+               wall_tiles: list[pygame.Rect] | None = None, boxes: pygame.sprite.Group | None = None) -> None:
         self.just_impacted = False  # reset every frame, only True the instant we hit the floor
 
         effective_floor = self._effective_floor(boxes)  # recalculate in case a box moved
@@ -148,7 +149,7 @@ class Smasher(pygame.sprite.Sprite):
             if self._timer >= self.RECHARGE_HOLD:
                 self._set_state('idle')  # ready to drop again, sucker
 
-    def _crush_from_below(self, player_hitbox, player):
+    def _crush_from_below(self, player_hitbox: pygame.Rect, player: pygame.sprite.Sprite | None) -> None:
         """Kill the player if the smasher is descending onto them from above."""
         if player is None:
             return
@@ -163,7 +164,8 @@ class Smasher(pygame.sprite.Sprite):
         if crushing:
             player.trigger_spike_death()
 
-    def _crush_from_above(self, player_hitbox, player, wall_tiles):
+    def _crush_from_above(self, player_hitbox: pygame.Rect, player: pygame.sprite.Sprite | None,
+                          wall_tiles: list[pygame.Rect] | None) -> None:
         """Kill the player if they're riding the smasher and it squishes them into the ceiling."""
         if player is None:
             return
@@ -192,7 +194,7 @@ class Smasher(pygame.sprite.Sprite):
                     player.trigger_spike_death()
                     return
 
-    def draw_extras(self, screen, camera):
+    def draw_extras(self, screen: pygame.Surface, camera: tuple[float, float]) -> None:
         """Draw the chain links above the smasher body. Called separately from the sprite group."""
         cam_x, cam_y = camera
         chain_w = self.chain_img.get_width()
