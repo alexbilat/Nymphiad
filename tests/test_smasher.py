@@ -19,3 +19,12 @@ def test_stays_idle_without_player_below():
 
     assert smasher._state == 'idle'
     assert smasher.rect.top == SMASHER_Y  # never moved
+
+
+def test_triggers_when_player_walks_beneath():
+    smasher = make_smasher()
+    player_hitbox = pygame.Rect(124, 200, 16, 24)  # right under the head, nothing in between
+
+    smasher.update(player_hitbox)
+
+    assert smasher._state == 'falling'
