@@ -334,7 +334,7 @@ running = True
 
 
 LAST_LEVEL     = 'level_8'         
-HIGHSCORE_FILE = 'highscores.txt'
+HIGHSCORE_FILE = asset_path('highscores.txt')
 
 score_seconds  = 0.0   # Accumulated seconds
 score_running  = False # True while we should tick the clock this frame
