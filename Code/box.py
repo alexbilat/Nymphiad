@@ -4,7 +4,7 @@ class Box(pygame.sprite.Sprite):
     def __init__(self, x, y):
         super().__init__()
 
-        self.box_sheet = pygame.image.load('Images/Box/box-sheet0.png').convert_alpha()
+        self.box_sheet = pygame.image.load(asset_path('Images', 'Box', 'box-sheet0.png')).convert_alpha()
         self.image = self.box_sheet.subsurface((0, 0, 32, 32))
         self.rect = self.image.get_rect(topleft=(x, y))
 

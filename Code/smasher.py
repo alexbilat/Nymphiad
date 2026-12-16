@@ -36,8 +36,8 @@ class Smasher(pygame.sprite.Sprite):
     def __init__(self, x: int, y: int, floor_y: int) -> None:
         super().__init__()
 
-        body_sheet = pygame.image.load('Images/Smasher/smasher-sheet0.png').convert_alpha()
-        self.chain_img = pygame.image.load('Images/Smasher/smasher_chain.png').convert_alpha()
+        body_sheet = pygame.image.load(asset_path('Images', 'Smasher', 'smasher-sheet0.png')).convert_alpha()
+        self.chain_img = pygame.image.load(asset_path('Images', 'Smasher', 'smasher_chain.png')).convert_alpha()
 
         bw, bh = self.BODY_W, self.BODY_H
         self.idle_frame   = body_sheet.subsurface((1,  1, bw, bh))   # normal hanging look

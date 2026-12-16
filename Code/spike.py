@@ -18,8 +18,8 @@ class Spike(pygame.sprite.Sprite):
         super().__init__()
 
         # Two sheets - sheet0 has extend/retract frames, sheet1 has the fully-extended frame
-        sheet0 = pygame.image.load('Images/Spikes/spikes-sheet0.png').convert_alpha()
-        sheet1 = pygame.image.load('Images/Spikes/spikes-sheet1.png').convert_alpha()
+        sheet0 = pygame.image.load(asset_path('Images', 'Spikes', 'spikes-sheet0.png')).convert_alpha()
+        sheet1 = pygame.image.load(asset_path('Images', 'Spikes', 'spikes-sheet1.png')).convert_alpha()
 
         fw, fh = self.FRAME_W, self.FRAME_H
 

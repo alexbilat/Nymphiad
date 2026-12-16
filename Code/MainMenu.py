@@ -13,24 +13,24 @@ class MainMenu():
         super().__init__()
 
         # Background
-        self.sheet_background_surf = pygame.image.load('Images/Main Menu/menu_bg-sheet1.png').convert_alpha()
+        self.sheet_background_surf = pygame.image.load(asset_path('Images', 'Main Menu', 'menu_bg-sheet1.png')).convert_alpha()
         self.background_clouds = self.sheet_background_surf.subsurface((0, 0, SCREEN_WIDTH, 232))
         self.background_hill = self.sheet_background_surf.subsurface((0, 506, SCREEN_WIDTH, 218))
-        self.sheet_wallpaper_surf = pygame.image.load('Images/Main Menu/menu_bg-sheet0.png').convert_alpha()
-        self.background_grass = pygame.image.load('Images/Main Menu/grass.png')
+        self.sheet_wallpaper_surf = pygame.image.load(asset_path('Images', 'Main Menu', 'menu_bg-sheet0.png')).convert_alpha()
+        self.background_grass = pygame.image.load(asset_path('Images', 'Main Menu', 'grass.png'))
         self.background_sky = self.sheet_wallpaper_surf.subsurface((0, 644, SCREEN_WIDTH, 362))
         
         # Darken the screen
-        self.bg = pygame.image.load('Images/Main Menu/overlay_bg.png').convert_alpha()
+        self.bg = pygame.image.load(asset_path('Images', 'Main Menu', 'overlay_bg.png')).convert_alpha()
         self.bg = pygame.transform.scale(self.bg, (SCREEN_WIDTH, SCREEN_HEIGHT))
         self.bg.set_alpha(128) 
 
         # Title of the game
-        self.title_surf = pygame.image.load('Images/Main Menu/logo_game_text-sheet0.png').convert_alpha()
-        self.bar = pygame.image.load('Images/Main Menu/logo_game_bar-sheet0.png').convert_alpha()
+        self.title_surf = pygame.image.load(asset_path('Images', 'Main Menu', 'logo_game_text-sheet0.png')).convert_alpha()
+        self.bar = pygame.image.load(asset_path('Images', 'Main Menu', 'logo_game_bar-sheet0.png')).convert_alpha()
         
         # Buttons with font
-        self.font = pygame.font.Font('Font/Greek-Freak.ttf', 24)
+        self.font = pygame.font.Font(asset_path('Font', 'Greek-Freak.ttf'), 24)
         self.play_surf = self.font.render('Play', True, (255, 255, 255))
         self.play_rect = self.play_surf.get_rect(center=(SCREEN_WIDTH // 2, 200))
 
@@ -39,7 +39,7 @@ class MainMenu():
         self.quit_rect = self.quit_surf.get_rect(center=(SCREEN_WIDTH // 2, 240))
 
         # Side bubble things
-        self.selector_sheet = pygame.image.load('Images/Main Menu/menu_selector-sheet0.png').convert_alpha()
+        self.selector_sheet = pygame.image.load(asset_path('Images', 'Main Menu', 'menu_selector-sheet0.png')).convert_alpha()
         self.frameWidth = 173
         self.frameHeight = 15
         self.selector_frames = [

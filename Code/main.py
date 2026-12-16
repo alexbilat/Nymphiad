@@ -340,8 +340,8 @@ score_seconds  = 0.0   # Accumulated seconds
 score_running  = False # True while we should tick the clock this frame
 
 # Font init
-score_font_large = pygame.font.Font('Font/Greek-Freak.ttf', 20) 
-score_font_small = pygame.font.Font('Font/Greek-Freak.ttf', 14)
+score_font_large = pygame.font.Font(asset_path('Font', 'Greek-Freak.ttf'), 20) 
+score_font_small = pygame.font.Font(asset_path('Font', 'Greek-Freak.ttf'), 14)
 
 def draw_score(surface, seconds):
     """Render the timer in the bottom-right corner."""

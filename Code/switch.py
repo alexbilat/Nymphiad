@@ -16,9 +16,9 @@ class Switch(pygame.sprite.Sprite):
         super().__init__()
 
         # Three sprite sheets cover all four arrow directions
-        s0 = pygame.image.load('Images/Switch/switch-sheet0.png').convert_alpha()
-        s1 = pygame.image.load('Images/Switch/switch-sheet1.png').convert_alpha()
-        s2 = pygame.image.load('Images/Switch/switch-sheet2.png').convert_alpha()
+        s0 = pygame.image.load(asset_path('Images', 'Switch', 'switch-sheet0.png')).convert_alpha()
+        s1 = pygame.image.load(asset_path('Images', 'Switch', 'switch-sheet1.png')).convert_alpha()
+        s2 = pygame.image.load(asset_path('Images', 'Switch', 'switch-sheet2.png')).convert_alpha()
 
         # Each direction has 4 frames: frame 0 is the idle pose, frames 1-3 are the glint animation
         self._frames = {

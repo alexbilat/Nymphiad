@@ -4,7 +4,7 @@ class Coin(pygame.sprite.Sprite):
     def __init__(self, x, y):
         super().__init__()
 
-        self.coin_sheet = pygame.image.load('Images/Coin/obol-sheet0.png').convert_alpha()
+        self.coin_sheet = pygame.image.load(asset_path('Images', 'Coin', 'obol-sheet0.png')).convert_alpha()
 
         # Spin frames parsed from data.js
         # Format per entry: (x, y, duration) - all frames are 16x16

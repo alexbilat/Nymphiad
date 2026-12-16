@@ -4,8 +4,8 @@ class Player(pygame.sprite.Sprite):
     def __init__(self, x, y):
         super().__init__()
 
-        self.player_standing_sheet = pygame.image.load('Images/Player/player-sheet0.png').convert_alpha()
-        self.player_main_sheet = pygame.image.load('Images/Player/player-sheet1.png').convert_alpha()
+        self.player_standing_sheet = pygame.image.load(asset_path('Images', 'Player', 'player-sheet0.png')).convert_alpha()
+        self.player_main_sheet = pygame.image.load(asset_path('Images', 'Player', 'player-sheet1.png')).convert_alpha()
 
         self.SPRITE_W = 32
         self.SPRITE_H = 32
