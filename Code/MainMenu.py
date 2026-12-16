@@ -30,7 +30,7 @@ class MainMenu():
         self.bar = pygame.image.load('Images/Main Menu/logo_game_bar-sheet0.png').convert_alpha()
         
         # Buttons with font
-        self.font = pygame.font.Font('font/Greek-Freak.ttf', 24)
+        self.font = pygame.font.Font('Font/Greek-Freak.ttf', 24)
         self.play_surf = self.font.render('Play', True, (255, 255, 255))
         self.play_rect = self.play_surf.get_rect(center=(SCREEN_WIDTH // 2, 200))
 
