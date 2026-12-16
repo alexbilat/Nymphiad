@@ -35,7 +35,7 @@ pygame.mixer.init() # init pygame music
 def _load(name):
     """Load Audio/<name>.ogg, return None silently if the file is missing."""
     try:
-        return pygame.mixer.Sound(f'Audio/{name}.ogg')
+        return pygame.mixer.Sound(asset_path('Audio', f'{name}.ogg'))
     except Exception:
         return None
 

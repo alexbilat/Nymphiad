@@ -167,7 +167,7 @@ start_cameras = {
 }
 
 tile_size = 16
-levels = {f'level_{i}': f'Tiled/level_{i}.tmx' for i in range(1, 16)} # Dict with every single level
+levels = {f'level_{i}': asset_path('Tiled', f'level_{i}.tmx') for i in range(1, 16)} # Dict with every single level
 loaded_maps = {}
 
 level_order = [f'level_{i}' for i in range(1, 16)]
