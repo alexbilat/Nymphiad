@@ -15,6 +15,16 @@ import pytmx # type:ignore
 SCREEN_WIDTH, SCREEN_HEIGHT = 640, 360
 TILE_SIZE = 16
 
+# FILE PATHS
+# The repo root (one folder up from Code/). Every asset is found from here,
+# so the game works no matter which folder you run it from.
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+def asset_path(*parts):
+    """Return the full path to a file in the repo, e.g. asset_path('Audio', 'jump.ogg')."""
+    return str(BASE_DIR.joinpath(*parts))
+
 # AUDIO
 # Initialise the mixer before loading any sounds.  All other modules import
 # settings so this runs exactly once, before any Sound object is created.
